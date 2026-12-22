@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ restaurant.name }} | SmartDine</title>
+<style>
+*{box-sizing:border-box}
+body{background:#090b0f;color:#f4f5f7;font-family:Arial,sans-serif;margin:0}
+header{padding:22px 7%;border-bottom:1px solid #29313d;display:flex;justify-content:space-between;flex-wrap:wrap}
+.brand{color:#f0c982;font-size:25px;font-weight:bold}
+main{max-width:1100px;margin:40px auto;padding:20px}
+h1{font-size:38px;color:#f0c982}
+.muted{color:#9aa4b2}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:30px}
+.item{background:#12161d;border:1px solid #29313d;border-radius:14px;padding:20px}
+.item h3{margin:0 0 8px}
+.price{color:#f0c982;font-weight:bold;font-size:20px}
+button{background:#d6a85f;color:#090b0f;border:0;padding:11px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
+input{background:#181e27;border:1px solid #29313d;color:white;padding:10px;border-radius:7px;width:100%;margin:8px 0}
+.cart{background:#12161d;border:1px solid #29313d;padding:22px;border-radius:14px;margin-top:30px}
+.cart-row{display:flex;justify-content:space-between;gap:12px;margin:12px 0}
+</style>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='premium.css') }}">
+</head>
+<body>
+<header>
+<div class="brand">✦ SMARTDINE</div>
+<div><a href="/explore" style="color:#ffad91;font-weight:700">✦ Explore</a> &nbsp; {{ restaurant.name }}</div>
+</header>
+<main>
+<h1>{{ restaurant.name }}</h1>
+<p class="muted">{{ restaurant.tagline }}</p>
+<p class="muted">Table: {{ table_no }} · Guest Wi-Fi: {{ restaurant.wifi }}</p>
+
+<h2>Our Menu</h2>
+<div class="menu">
+{% for item in menu %}
+<div class="item">
+<p class="muted">{{ item.category }}</p>
+<h3>{{ item.name }}</h3>
+<p class="muted">{{ item.description }}</p>
+<p class="price">₹{{ item.price }}</p>
+<button onclick="addItem({{ item.id }})">Add to cart</button>
+</div>
+{% endfor %}
+</div>
+
+<div class="cart">
+<h2>Your Cart</h2>
+<div id="cartItems">Your cart is empty.</div>
+<h3 id="total">Total: ₹0</h3>
+<input id="customer" maxlength="60" placeholder="Your name (optional)">
+<button onclick="placeOrder()">Place Order</button>
+<button onclick="callWaiter()">Call Waiter</button>
+<p id="message" class="muted"></p>
+</div>
+</main>
+
+<script>
+const restaurantSlug = {{ restaurant_slug|tojson }};
+const tableNumber = {{ table_no|tojson }};
+const menu = {{ menu|tojson }};
+const cart = {};
+
+function addItem(id){
+ const product=menu.find(p=>p.id===id);
+ if(!product)return;
+ if(!cart[id])cart[id]={id:id,name:product.name,price:product.price,qty:0};
+ if(cart[id].qty<20)cart[id].qty++;
+ renderCart();
+}
+function changeQty(id,change){
+ if(!cart[id])return;
+ cart[id].qty+=change;
+ if(cart[id].qty<=0)delete cart[id];
+ renderCart();
+}
+function renderCart(){
+ const box=document.getElementById("cartItems");
+ const entries=Object.values(cart);
+ if(!entries.length){
+  box.textContent="Your cart is empty.";
+  document.getElementById("total").textContent="Total: ₹0";
+  return;
+ }
+ let total=0;
+ box.innerHTML=entries.map(i=>{
+  total+=i.price*i.qty;
+  return `<div class="cart-row"><span>${i.name} × ${i.qty}</span><span>₹${i.price*i.qty} <button onclick="changeQty(${i.id},-1)">−</button> <button onclick="changeQty(${i.id},1)">+</button></span></div>`;
+ }).join("");
+ document.getElementById("total").textContent="Total: ₹"+total;
+}
+async function placeOrder(){
+ const items=Object.values(cart).map(i=>({id:i.id,qty:i.qty}));
+ if(!items.length){
+  document.getElementById("message").textContent="Add items first.";
+  return;
+ }
+ try{
+  const response=await fetch(`/r/${restaurantSlug}/order`,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({items,table:tableNumber,customer:document.getElementById("customer").value})
+  });
+  const result=await response.json();
+  if(result.ok)location.href=result.track_url;
+  else document.getElementById("message").textContent=result.message||"Order failed.";
+ }catch(error){
+  document.getElementById("message").textContent="Connection error. Please try again.";
+ }
+}
+async function callWaiter(){
+ try{
+  const response=await fetch(`/r/${restaurantSlug}/call-waiter`,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({table:tableNumber})
+  });
+  const result=await response.json();
+  document.getElementById("message").textContent=result.message||"Request sent.";
+ }catch(error){
+  document.getElementById("message").textContent="Connection error.";
+ }
+}
+</script>
+</body>
+</html>

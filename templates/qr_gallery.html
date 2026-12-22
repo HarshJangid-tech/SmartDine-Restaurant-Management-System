@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table QR Gallery | {{ restaurant.name }} · SmartDine</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090b0f;color:#f4f5f7;font-family:Arial,sans-serif}
+header{padding:22px 6%;border-bottom:1px solid #29313d;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand,h1,h2{color:#f0c982}a{color:#f0c982}main{max-width:1200px;margin:35px auto;padding:20px}
+.muted{color:#9aa4b2;line-height:1.6}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.actions a,.actions button{background:#d6a85f;color:#090b0f;border:0;border-radius:8px;padding:11px 16px;text-decoration:none;font-weight:bold;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.card{background:#12161d;border:1px solid #29313d;border-radius:14px;padding:18px;text-align:center;break-inside:avoid}
+.card img{width:100%;max-width:170px;background:white;padding:8px;border-radius:8px}.card h2{margin:8px 0}.card a{display:inline-block;margin:6px}
+@media print{body{background:white;color:#111}header,.actions,.card a{display:none!important}main{margin:0;max-width:none}.grid{grid-template-columns:repeat(4,1fr);gap:10px}.card{background:white;color:#111;border:1px solid #bbb;padding:10px}.card h2{color:#111}.card img{max-width:130px}.muted{color:#444}}
+</style>
+<link rel="stylesheet" href="{{ url_for('static', filename='premium.css') }}">
+</head>
+<body>
+<header><div class="brand">✦ SMARTDINE · TABLE QR GALLERY</div><a href="{{ url_for('admin', slug=restaurant_slug) }}">← Back to Admin</a></header>
+<main>
+<h1>{{ restaurant.name }}</h1>
+<p class="muted">Each QR code opens the digital menu with its own table number already selected. Print this page and place the matching code on each table.</p>
+<div class="actions"><button onclick="window.print()">Print QR sheets</button><a href="{{ url_for('restaurant_home', slug=restaurant_slug) }}">Open customer menu</a></div>
+<div class="grid">
+{% for table_no in table_numbers %}
+<section class="card"><h2>Table {{ table_no }}</h2><img src="{{ url_for('table_qr', slug=restaurant_slug, table_no=table_no) }}" alt="QR code for {{ restaurant.name }} Table {{ table_no }}"><p class="muted">Scan to view menu & order</p><a href="{{ url_for('table_qr', slug=restaurant_slug, table_no=table_no) }}" download>Download PNG</a></section>
+{% endfor %}
+</div>
+</main></body></html>

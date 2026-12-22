@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartDine | Choose Restaurant</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b0f;color:#f4f5f7;font-family:Arial,sans-serif}
+header{padding:28px 8%;border-bottom:1px solid #29313d;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;color:#f0c982;text-decoration:none}.explore-link{display:inline-flex;align-items:center;gap:8px;background:#d6a85f;color:#090b0f;padding:11px 16px;border-radius:10px;text-decoration:none;font-weight:bold}.explore-link:hover{background:#f0c982}
+main{max-width:1100px;margin:70px auto;padding:20px}
+h1{font-size:42px;margin-bottom:12px}
+p{color:#9aa4b2;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:40px}
+.card{background:#12161d;border:1px solid #29313d;border-radius:18px;padding:28px}
+.card h2{color:#f0c982}
+.card a{display:inline-block;margin-top:20px;background:#d6a85f;color:#090b0f;padding:13px 22px;text-decoration:none;border-radius:9px;font-weight:bold}
+.card a:hover{background:#f0c982}
+footer{text-align:center;color:#747b88;padding:35px}
+</style>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='premium.css') }}">
+</head>
+<body>
+<header>
+<div class="logo">✦ SMARTDINE</div>
+<a class="explore-link" href="{{ url_for('explore') }}">✦ Explore All Features</a>
+</header>
+<main>
+<h1>Discover Your Restaurant</h1>
+<p><a class="explore-link" href="{{ url_for('explore') }}">✦ Open Explore Demo Hub</a></p>
+<p>Choose a restaurant to explore its digital menu and enjoy a smarter dining experience.</p>
+<div class="grid">
+{% for slug, restaurant in restaurants.items() %}
+<div class="card">
+<h2>{{ restaurant.name }}</h2>
+<p>{{ restaurant.tagline }}</p>
+<p>Digital menu · Table ordering · Live order tracking</p>
+<a href="{{ url_for('restaurant_home', slug=slug) }}">Explore Restaurant →</a>
+</div>
+{% endfor %}
+</div>
+</main>
+<footer>© 2026 SmartDine · Smart Dining Experience</footer>
+</body>
+</html>

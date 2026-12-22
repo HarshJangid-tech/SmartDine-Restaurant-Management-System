@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waiter Dashboard | SmartDine</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090b0f;color:#f4f5f7;font-family:Arial,sans-serif}
+header{padding:25px 7%;border-bottom:1px solid #29313d;color:#f0c982;font-size:23px;font-weight:bold}
+main{max-width:1100px;margin:35px auto;padding:20px}
+h1{color:#f0c982}.muted{color:#9aa4b2}
+.card{background:#12161d;border:1px solid #29313d;border-radius:14px;padding:22px;margin:18px 0}
+.tag{color:#f0c982;font-weight:bold}
+button{background:#d6a85f;color:#090b0f;border:0;padding:10px 15px;border-radius:7px;font-weight:bold;cursor:pointer}
+select{background:#181e27;color:white;border:1px solid #29313d;padding:10px;border-radius:7px}
+a{color:#f0c982}
+</style>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='premium.css') }}">
+</head>
+<body>
+<header>✦ SMARTDINE · WAITER WORKSPACE</header>
+<main>
+<h1>Waiter Dashboard</h1>
+<p class="muted">{{ restaurant.name }} · Incoming orders and table assistance</p>
+<p><a href="{{ url_for('restaurant_home', slug=restaurant_slug) }}">← Customer menu</a> | <a href="{{ url_for('kitchen', slug=restaurant_slug) }}">Kitchen</a> | <a href="{{ url_for('admin', slug=restaurant_slug) }}">Admin</a></p>
+
+{% for order in orders %}
+<div class="card">
+<h2>Table {{ order.table_no }} 
+<span class="tag">{{ order.status }}</span></h2>
+<p class="muted">Order #{{ order.id }} · {{ order.created_at }}</p>
+{% if order.customer_name %}<p>Customer: {{ order.customer_name }}</p>{% endif %}
+{% if order.waiter_called %}
+<p class="tag">⚠ Waiter assistance requested</p>
+{% endif %}
+{% set items = json_loads(order.items) %}
+{% if items %}
+<ul>
+{% for item in items %}
+<li>{{ item.name }} × {{ item.qty }} — ₹{{ item.price * item.qty }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+<strong>Total: ₹{{ order.total }}</strong>
+<form method="POST" action="{{ url_for('update_status', slug=restaurant_slug, order_id=order.id) }}" style="margin-top:15px">
+<select name="status">
+{% for status in ['Received','Preparing','Ready','Served','Waiter Requested'] %}
+<option value="{{ status }}" {% if order.status == status %}selected{% endif %}>{{ status }}</option>
+{% endfor %}
+</select>
+<button type="submit">Update Status</button>
+</form>
+</div>
+{% else %}
+<div class="card">No orders yet.</div>
+{% endfor %}
+</main>
+</body>
+</html>

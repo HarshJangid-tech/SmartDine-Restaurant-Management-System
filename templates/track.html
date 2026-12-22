@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track Order | SmartDine</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b0f;color:#f4f5f7;font-family:Arial,sans-serif}
+main{max-width:650px;margin:65px auto;padding:25px}
+.card{background:#12161d;border:1px solid #29313d;border-radius:18px;padding:30px}
+h1,h2{color:#f0c982}
+.muted{color:#9aa4b2}
+.status{font-size:24px;color:#f0c982;font-weight:bold;margin:25px 0}
+li{padding:9px 0}
+a{color:#f0c982}
+</style>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='premium.css') }}">
+</head>
+<body>
+<main>
+<div class="card">
+<h1>✦ SMARTDINE</h1>
+<p class="muted">{{ restaurant.name if restaurant else 'Restaurant' }}</p>
+<h2>Order Tracking</h2>
+<p>Order #{{ order.id }}</p>
+<p>Table {{ order.table_no }}</p>
+<div class="status">{{ order.status }}</div>
+<p class="muted">Order placed: {{ order.created_at }}</p>
+<h2>Your Items</h2>
+<ul>
+{% for item in items %}
+<li>{{ item.name }} × {{ item.qty }} — ₹{{ item.price * item.qty }}</li>
+{% endfor %}
+</ul>
+<h2>Total: ₹{{ order.total }}</h2>
+<p class="muted">Please check with restaurant staff for assistance.</p>
+<a href="{{ url_for('restaurant_home', slug=order.restaurant_slug) }}">Back to Restaurant</a>
+</div>
+</main>
+</body>
+</html>

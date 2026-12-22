@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore SmartDine | Demo & Features</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090b0f;color:#f4f5f7;font-family:Arial,sans-serif}a{color:inherit;text-decoration:none}
+header{padding:20px 6%;border-bottom:1px solid #29313d;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-size:24px;font-weight:800;color:#f0c982}.back{color:#f0c982;font-weight:bold}
+main{max-width:1250px;margin:36px auto;padding:0 22px 55px}.eyebrow{color:#d6a85f;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:bold}
+h1{font-size:clamp(30px,5vw,48px);margin:10px 0}.muted{color:#9aa4b2;line-height:1.7}.intro{max-width:760px}
+.section-title{margin:34px 0 16px;color:#f0c982;font-size:23px}.restaurant-grid,.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px}
+.panel,.feature{background:#12161d;border:1px solid #29313d;border-radius:16px;padding:22px}.panel h2,.feature h3{margin:0 0 8px;color:#f0c982}.pill{display:inline-block;color:#d6a85f;border:1px solid #594a31;border-radius:30px;padding:5px 10px;font-size:12px;margin:5px 0 12px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.btn{display:inline-block;background:#d6a85f;color:#090b0f;padding:10px 13px;border-radius:8px;font-weight:bold;font-size:13px}.btn.secondary{background:#202833;color:#f4f5f7;border:1px solid #394453}.feature p{color:#9aa4b2;line-height:1.6;margin-bottom:0}.feature .symbol{font-size:24px;margin-bottom:10px}
+.workflow{background:#10151c;border:1px solid #29313d;border-radius:16px;padding:22px;margin-top:25px;color:#b8c0ca;line-height:1.8}
+footer{text-align:center;color:#747b88;padding:25px;border-top:1px solid #202833}
+</style>
+<link rel="stylesheet" href="{{ url_for('static', filename='premium.css') }}">
+</head>
+<body>
+<header><a class="brand" href="/">✦ SMARTDINE</a><a class="back" href="/">← Restaurant Home</a></header>
+<main>
+<div class="eyebrow">One place · Every demo · All workflows</div>
+<h1>Explore SmartDine</h1>
+<p class="muted intro">Welcome to the central demo hub. Evaluators can open the QR gallery, customer ordering flow, live tracking, kitchen workspace, waiter workspace and admin dashboard from here—without remembering separate URLs.</p>
+<h2 class="section-title">Choose a restaurant workspace</h2>
+<div class="restaurant-grid">
+{% for slug, restaurant in restaurants.items() %}
+<section class="panel">
+<h2>{{ restaurant.name }}</h2><p class="muted">{{ restaurant.tagline }}</p><span class="pill">{{ restaurant.tables }} tables · {{ restaurant.menu|length }} menu items</span>
+<div class="actions">
+<a class="btn" href="{{ url_for('restaurant_home', slug=slug) }}">Customer Menu</a>
+<a class="btn secondary" href="{{ url_for('qr_gallery', slug=slug) }}">QR Gallery</a>
+<a class="btn secondary" href="{{ url_for('admin', slug=slug) }}">Admin Dashboard</a>
+<a class="btn secondary" href="{{ url_for('kitchen', slug=slug) }}">Kitchen</a>
+<a class="btn secondary" href="{{ url_for('waiter', slug=slug) }}">Waiter</a>
+</div></section>
+{% endfor %}
+</div>
+<h2 class="section-title">Explore all platform features</h2>
+<div class="feature-grid">
+<section class="feature"><div class="symbol">▦</div><h3>QR Code Gallery</h3><p>Browse and download unique table QR codes for all 55 tables across both restaurants, or print a QR sheet.</p></section>
+<section class="feature"><div class="symbol">☷</div><h3>Digital Menu & Ordering</h3><p>Open either restaurant menu, add items to the cart and place a table-specific customer order.</p></section>
+<section class="feature"><div class="symbol">◷</div><h3>Live Order Tracking</h3><p>After placing an order, use its confirmation link to view the current order status.</p></section>
+<section class="feature"><div class="symbol">♨</div><h3>Kitchen Dashboard</h3><p>View incoming orders for the selected restaurant and update preparation status.</p></section>
+<section class="feature"><div class="symbol">♧</div><h3>Waiter Dashboard</h3><p>See orders and table assistance requests, including one-click waiter calls from customer screens.</p></section>
+<section class="feature"><div class="symbol">▤</div><h3>Admin Dashboard</h3><p>Review order activity, served sales, active tables and recent restaurant orders.</p></section>
+</div>
+<div class="workflow"><strong style="color:#f0c982">Suggested evaluator demo:</strong><br>1. Open a restaurant's QR Gallery and choose a table QR.<br>2. Open the Customer Menu and place a sample order.<br>3. Open the Kitchen Dashboard and update the order status.<br>4. Open Order Tracking to view the status change.<br>5. Open Waiter and Admin dashboards to explore staff operations and restaurant activity.</div>
+</main><footer>© 2026 SmartDine · Multi-Restaurant QR Ordering Platform</footer>
+</body></html>

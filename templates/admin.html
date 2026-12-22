@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Dashboard | SmartDine</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b0f;color:#f4f5f7;font-family:Arial,sans-serif}
+header{padding:25px 7%;border-bottom:1px solid #29313d;color:#f0c982;font-size:23px;font-weight:bold}
+main{max-width:1100px;margin:35px auto;padding:20px}
+h1{color:#f0c982}
+.muted{color:#9aa4b2}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
+.stat,.card{background:#12161d;border:1px solid #29313d;border-radius:14px;padding:22px;margin:15px 0}
+.stat h2{color:#f0c982;font-size:30px}
+a{color:#f0c982}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th,td{text-align:left;padding:13px;border-bottom:1px solid #29313d}
+th{color:#f0c982}
+.table-wrap{overflow-x:auto}
+</style>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='premium.css') }}">
+</head>
+<body>
+<header>✦ SMARTDINE · ADMIN WORKSPACE</header>
+<main>
+<h1>{{ restaurant.name }}</h1>
+<p class="muted">Restaurant Management Dashboard</p>
+<p><a href="{{ url_for('restaurant_home', slug=restaurant_slug) }}">Customer Menu</a> | <a href="{{ url_for('waiter', slug=restaurant_slug) }}">Waiter</a> | <a href="{{ url_for('kitchen', slug=restaurant_slug) }}">Kitchen</a> | <a href="{{ url_for('qr_gallery', slug=restaurant_slug) }}">Table QR Gallery</a></p>
+
+<div class="grid">
+<div class="stat"><p class="muted">Total Orders</p><h2>{{ total_orders }}</h2></div>
+<div class="stat"><p class="muted">Served Sales</p><h2>₹{{ total_sales }}</h2></div>
+<div class="stat"><p class="muted">Active Tables</p><h2>{{ active_tables }}</h2></div>
+<div class="stat"><p class="muted">Total Tables</p><h2>{{ restaurant.tables }}</h2></div>
+</div>
+
+<div class="card">
+<h2>Restaurant Information</h2>
+<p>Restaurant: {{ restaurant.name }}</p>
+<p>Guest Wi-Fi: {{ restaurant.wifi }}</p>
+<p>Restaurant URL: /r/{{ restaurant_slug }}</p>
+<p><a href="{{ url_for('qr_gallery', slug=restaurant_slug) }}">Open and print all {{ restaurant.tables }} table QR codes →</a></p>
+</div>
+
+<div class="card">
+<h2>Recent Orders</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Order</th><th>Table</th><th>Customer</th><th>Total</th><th>Status</th><th>Date</th></tr></thead>
+<tbody>
+{% for order in orders %}
+<tr>
+<td>#{{ order.id }}</td>
+<td>{{ order.table_no }}</td>
+<td>{{ order.customer_name or 'Guest' }}</td>
+<td>₹{{ order.total }}</td>
+<td>{{ order.status }}</td>
+<td>{{ order.created_at }}</td>
+</tr>
+{% else %}
+<tr><td colspan="6">No orders yet.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</div>
+</main>
+</body>
+</html>

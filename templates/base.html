@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}SmartDine{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='premium.css') }}">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/">🍽️ SmartDine</a><nav><a href="/explore">✦ Explore</a><a href="/">Menu</a><a href="/waiter">Waiter</a><a href="/kitchen">Kitchen</a><a href="/admin">Admin</a></nav></header>
+<main class="container">
+{% with messages = get_flashed_messages() %}{% if messages %}<div class="notice">{{ messages[0] }}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}
+</main>
+<footer>SmartDine · QR-based restaurant ordering demo</footer>
+</body></html>
