@@ -49,11 +49,11 @@ If PowerShell blocks virtual-environment activation, run the environment's Pytho
 .\.venv\Scripts\python.exe app.py
 ```
 
-Open **http://127.0.0.1:5000** in your browser. The SQLite database (`smartdine.db`) is created/initialized when `app.py` starts.
+Open **https://smartdine-restaurant-management-system.onrender.com** in your browser. The SQLite database (`smartdine.db`) is created/initialized when `app.py` starts.
 
 ## Explore Demo Hub
 
-Open **http://127.0.0.1:5000/explore** (or click **✦ Explore All Features** on the home page). This is the central evaluator-facing page: it links to both restaurants and their QR galleries, customer menus, kitchen dashboards, waiter workspaces, and admin dashboards. It also explains the complete sample demo workflow.
+Open **https://smartdine-restaurant-management-system.onrender.com/explore** (or click **✦ Explore All Features** on the home page). This is the central evaluator-facing page: it links to both restaurants and their QR galleries, customer menus, kitchen dashboards, waiter workspaces, and admin dashboards. It also explains the complete sample demo workflow.
 
 ## Main routes
 
@@ -105,3 +105,4 @@ This is a college-project MVP, not a production-ready restaurant SaaS. The demo 
 
 ## Premium Command-Center Theme
 The interface now uses a consistent midnight-navy, coral and warm-cream visual system inspired by modern AI command-center dashboards. The shared `static/premium.css` stylesheet updates the Explore hub, customer menu, QR gallery and staff/admin pages while leaving application routes, database logic and ordering workflows unchanged. Use the **Explore** link in the top navigation to open the central demo hub.
+
